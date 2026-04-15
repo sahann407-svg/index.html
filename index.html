@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Noyeli</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffc7f0, #ffe7c9);
+      color: #5b2b45;
+      overflow-x: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.75;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .intro-screen {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gift-box {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      padding: 40px 28px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    .gift-icon {
+      font-size: 80px;
+      margin-bottom: 12px;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .gift-box h1 {
+      margin: 0 0 10px;
+      color: #d63384;
+      font-size: 2rem;
+    }
+
+    .gift-box p {
+      margin: 0 0 22px;
+      color: #7b4264;
+      line-height: 1.6;
+    }
+
+    .open-btn {
+      background: linear-gradient(90deg, #ff4fa0, #ff7bbf);
+      color: white;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(255, 79, 160, 0.25);
+    }
+
+    .main-content {
+      display: none;
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 30px 18px 60px;
+    }
+
+    .show {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 28px;
+      padding: 30px 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      color: #d63384;
+      font-size: 2.3rem;
+    }
+
+    .hero h2 {
+      margin: 10px 0 0;
+      color: #7b4264;
+      font-size: 1.1rem;
+      font-weight: normal;
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+      margin-bottom: 24px;
+    }
+
+    .message-box h3 {
+      margin-top: 0;
+      text-align: center;
+      color: #c22574;
+      font-size: 1.5rem;
+    }
+
+    .message-text {
+      min-height: 280px;
+      line-height: 1.9;
+      font-size: 1.05rem;
+      white-space: pre-line;
+      color: #5a2a44;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8a4a6c;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .gift-box h1,
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .message-text {
+        font-size: 0.98rem;
+        min-height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="intro-screen" id="introScreen">
+    <div class="gift-box">
+      <div class="gift-icon">🎁</div>
+      <h1>For Noyeli Lithara</h1>
+      <p>
+        A little birthday surprise made specially with love.<br>
+        Click below to open it.
+      </p>
+      <button class="open-btn" onclick="openGift()">Open My Heart</button>
+    </div>
+  </div>
+
+  <div class="main-content" id="mainContent">
+    <div class="hero">
+      <h1>Happy Birthday Noyeli Lithara 🎂</h1>
+      <h2>You are one of the most special people I have ever met ❤️</h2>
+    </div>
+
+    <div class="message-box">
+      <h3>My Message To You 💌</h3>
+      <div class="message-text" id="typedMessage"></div>
+    </div>
+
+    <div class="footer">
+      Made specially for Noyeli ✨
+    </div>
+  </div>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (14 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 11000);
+    }
+
+    setInterval(createHeart, 450);
+
+    const message = `Hi Noyeli,
+
+Happy Birthday to you ❤️
+
+I truly wish that all your dreams come true and that life gives you everything you deserve. Be safe, be happy, and keep smiling always… because that smile is something really special.
+
+You are one of the best people I have ever met in my life, and I will always be grateful for that.
+
+I once thought our journey would be different, but maybe life had other plans. Still, no matter what, you will always have a place in my heart.
+
+Even if I stay a little distant, it was never because I forgot you. It was because I wanted you to be happy, even if that happiness didn’t include me.
+
+I still wish the best for you in everything you do. A beautiful life, full of love, peace, and success — that’s what you deserve.
+
+So once again,
+Happy Birthday Noyeli 💖  
+Stay safe, stay happy, and take care.
+
+With love,
+Always.`;
+
+    let typingIndex = 0;
+    let typingStarted = false;
+
+    function typeMessage() {
+      const typedMessage = document.getElementById("typedMessage");
+
+      if (typingIndex < message.length) {
+        typedMessage.textContent += message.charAt(typingIndex);
+        typingIndex++;
+        setTimeout(typeMessage, 35);
+      }
+    }
+
+    function openGift() {
+      document.getElementById("introScreen").style.display = "none";
+      document.getElementById("mainContent").classList.add("show");
+
+      if (!typingStarted) {
+        typingStarted = true;
+        typeMessage();
+      }
+    }
+  </script>
+</body>
+</html>
